@@ -25,7 +25,7 @@ rule CUSTOM_COMMAND
 rule ASM_COMPILER__xilstandalone_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building ASM object $out
 
 
@@ -35,7 +35,7 @@ rule ASM_COMPILER__xilstandalone_unscanned_
 rule C_COMPILER__xilstandalone_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -43,7 +43,7 @@ rule C_COMPILER__xilstandalone_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__xilstandalone_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -54,7 +54,7 @@ rule C_STATIC_LIBRARY_LINKER__xilstandalone_
 rule C_COMPILER__coresightps_dcc_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -62,7 +62,7 @@ rule C_COMPILER__coresightps_dcc_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__coresightps_dcc_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -73,7 +73,7 @@ rule C_STATIC_LIBRARY_LINKER__coresightps_dcc_
 rule C_COMPILER__devcfg_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -81,7 +81,7 @@ rule C_COMPILER__devcfg_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__devcfg_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -92,7 +92,7 @@ rule C_STATIC_LIBRARY_LINKER__devcfg_
 rule C_COMPILER__dmaps_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -100,7 +100,7 @@ rule C_COMPILER__dmaps_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__dmaps_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -111,7 +111,7 @@ rule C_STATIC_LIBRARY_LINKER__dmaps_
 rule C_COMPILER__emacps_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -119,7 +119,7 @@ rule C_COMPILER__emacps_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__emacps_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -130,7 +130,7 @@ rule C_STATIC_LIBRARY_LINKER__emacps_
 rule C_COMPILER__gpio_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -138,7 +138,7 @@ rule C_COMPILER__gpio_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__gpio_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -149,7 +149,7 @@ rule C_STATIC_LIBRARY_LINKER__gpio_
 rule C_COMPILER__gpiops_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -157,7 +157,7 @@ rule C_COMPILER__gpiops_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__gpiops_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -168,7 +168,7 @@ rule C_STATIC_LIBRARY_LINKER__gpiops_
 rule C_COMPILER__qspips_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -176,7 +176,7 @@ rule C_COMPILER__qspips_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__qspips_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -187,7 +187,7 @@ rule C_STATIC_LIBRARY_LINKER__qspips_
 rule C_COMPILER__scugic_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -195,7 +195,7 @@ rule C_COMPILER__scugic_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__scugic_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -206,7 +206,7 @@ rule C_STATIC_LIBRARY_LINKER__scugic_
 rule C_COMPILER__scutimer_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -214,7 +214,7 @@ rule C_COMPILER__scutimer_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__scutimer_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -225,7 +225,7 @@ rule C_STATIC_LIBRARY_LINKER__scutimer_
 rule C_COMPILER__scuwdt_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -233,7 +233,7 @@ rule C_COMPILER__scuwdt_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__scuwdt_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -244,7 +244,7 @@ rule C_STATIC_LIBRARY_LINKER__scuwdt_
 rule C_COMPILER__sdps_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -252,7 +252,7 @@ rule C_COMPILER__sdps_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__sdps_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -263,7 +263,7 @@ rule C_STATIC_LIBRARY_LINKER__sdps_
 rule C_COMPILER__uartps_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -271,7 +271,7 @@ rule C_COMPILER__uartps_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__uartps_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -282,7 +282,7 @@ rule C_STATIC_LIBRARY_LINKER__uartps_
 rule C_COMPILER__usbps_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -290,7 +290,7 @@ rule C_COMPILER__usbps_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__usbps_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -301,7 +301,7 @@ rule C_STATIC_LIBRARY_LINKER__usbps_
 rule C_COMPILER__xadcps_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -309,7 +309,7 @@ rule C_COMPILER__xadcps_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__xadcps_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -320,7 +320,7 @@ rule C_STATIC_LIBRARY_LINKER__xadcps_
 rule C_COMPILER__xiltimer_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -328,7 +328,7 @@ rule C_COMPILER__xiltimer_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__xiltimer_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -339,7 +339,7 @@ rule C_STATIC_LIBRARY_LINKER__xiltimer_
 rule C_COMPILER__xilffs_unscanned_
   depfile = $DEP_FILE
   deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  command = ${LAUNCHER}${CODE_CHECK}/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
 
 
@@ -347,7 +347,7 @@ rule C_COMPILER__xilffs_unscanned_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__xilffs_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -356,7 +356,7 @@ rule C_STATIC_LIBRARY_LINKER__xilffs_
 # Rule for linking C static library.
 
 rule C_STATIC_LIBRARY_LINKER__xilrsa_
-  command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && C:\AMDDesignTools\2026.1\Vitis\gnu\aarch32\nt\gcc-arm-none-eabi\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
+  command = $PRE_LINK && /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -E rm -f $TARGET_FILE && arm-none-eabi-ar qc $TARGET_FILE $LINK_FLAGS $in && /home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-ranlib $TARGET_FILE && $POST_BUILD
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
 
@@ -365,7 +365,7 @@ rule C_STATIC_LIBRARY_LINKER__xilrsa_
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe --regenerate-during-build -SC:\VivadoProjects\ZyboPong\PongSoftware\PongPlatform\zynq_fsbl\zynq_fsbl_bsp -BC:\VivadoProjects\ZyboPong\PongSoftware\PongPlatform\zynq_fsbl\zynq_fsbl_bsp\libsrc\build_configs\gen_bsp
+  command = /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake --regenerate-during-build -S/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp -B/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp
   description = Re-running CMake...
   generator = 1
 
@@ -374,7 +374,7 @@ rule RERUN_CMAKE
 # Rule for cleaning additional files.
 
 rule CLEAN_ADDITIONAL
-  command = C:\AMDDesignTools\2026.1\Vitis\tps\win64\cmake-4.0.1\bin\cmake.exe -DCONFIG=$CONFIG -P CMakeFiles\clean_additional.cmake
+  command = /home/littledog1229/VivadoInstall/2026.1/Vitis/tps/lnx64/cmake-4.0.1/bin/cmake -DCONFIG=$CONFIG -P CMakeFiles/clean_additional.cmake
   description = Cleaning additional files...
 
 
@@ -382,7 +382,7 @@ rule CLEAN_ADDITIONAL
 # Rule for cleaning all built files.
 
 rule CLEAN
-  command = C:\AMDDesignTools\2026.1\Vitis\bin\ninja.exe $FILE_ARG -t clean $TARGETS
+  command = /home/littledog1229/VivadoInstall/2026.1/Vitis/bin/ninja $FILE_ARG -t clean $TARGETS
   description = Cleaning all built files...
 
 
@@ -390,6 +390,6 @@ rule CLEAN
 # Rule for printing all primary targets available.
 
 rule HELP
-  command = C:\AMDDesignTools\2026.1\Vitis\bin\ninja.exe -t targets
+  command = /home/littledog1229/VivadoInstall/2026.1/Vitis/bin/ninja -t targets
   description = All primary targets available:
 

@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/build/cmake_install.cmake"
+		"/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.16)
 
-set(APP_NAME PongApplication)
+set(APP_NAME PongApplicationWorking)
 project(${APP_NAME})
 include(${CMAKE_SOURCE_DIR}/Empty_applicationExample.cmake)
 
