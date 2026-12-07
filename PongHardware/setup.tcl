@@ -21,7 +21,7 @@ set_property IP_REPO_PATHS $digilentIPDirectory [current_project]
 update_ip_catalog -rebuild
 
 # Add the constraints
-add_files -fileset constrs_1 -norecurse [file join $scriptPath constraint/Zybo-Z7-Master.xdc]
+add_files -fileset constrs_1 -norecurse [file join $scriptPath constraints/Zybo-Z7-Master.xdc]
 
 # Add the IP blocks
 source [file join $scriptPath tcl/HDMIConverter.tcl]
@@ -30,12 +30,12 @@ source [file join $scriptPath tcl/ProcessorWrapper.tcl]
 
 # Add all of the source files
 # TODO: Automate this using some TCL shenanigans
-add_files -fileset sources_1 -norecurse [file join $scriptPath source/AXI.v]
-add_files -fileset sources_1 -norecurse [file join $scriptPath source/IOController.v]
-add_files -fileset sources_1 -norecurse [file join $scriptPath source/LedDriver.v]
-add_files -fileset sources_1 -norecurse [file join $scriptPath source/PixelProcessor.v]
-add_files -fileset sources_1 -norecurse [file join $scriptPath source/RenderBox.v]
-add_files -fileset sources_1 -norecurse [file join $scriptPath source/VideoGenerator.v]
+add_files -fileset sources_1 -norecurse [file join $scriptPath sources/AXI.v]
+add_files -fileset sources_1 -norecurse [file join $scriptPath sources/IOController.v]
+add_files -fileset sources_1 -norecurse [file join $scriptPath sources/LedDriver.v]
+add_files -fileset sources_1 -norecurse [file join $scriptPath sources/PixelProcessor.v]
+add_files -fileset sources_1 -norecurse [file join $scriptPath sources/RenderBox.v]
+add_files -fileset sources_1 -norecurse [file join $scriptPath sources/VideoGenerator.v]
 
 update_compile_order -fileset sources_1
 

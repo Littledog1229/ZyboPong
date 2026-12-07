@@ -15,12 +15,22 @@
 module VideoGenerator(
     // System clock pin (125 MHz)
     input  sys_clk_in,
+    input  axi_clk_in,
+    
+    output[3:0] leds_out,
     
     // HDMI TX differential pins
     output[2:0] hdmi_tx_p,
     output[2:0] hdmi_tx_n,
     output      hdmi_tx_clk_p,
-    output      hdmi_tx_clk_n
+    output      hdmi_tx_clk_n,
+    
+    // AXI address bus pins
+    input[7:0] address_in,
+    input[7:0] byte_in,
+    input      write_enable_in,
+    
+    output v_sync_interrupt_out
 );
     // Define horizontal video timing parameters
     localparam HORIZONTAL_PIXELS      = 1280;
@@ -94,12 +104,19 @@ module VideoGenerator(
         .HORIZONTAL_REGISTER_SIZE(HORIZONTAL_COUNTER_SIZE),
         .VERTICAL_REGISTER_SIZE(VERTICAL_COUNTER_SIZE)
     ) pixel_processor(
+        .sys_clk_in(sys_clk_in),
         .pixel_clk_in(pixel_clk),
+        .axi_clk_in(axi_clk_in),
         
         .pixel_x_in(horizontal_counter),
         .pixel_y_in(vertical_counter),
         
-        .pixel_color_out(pixel_color)
+        .pixel_color_out(pixel_color),
+        .leds_out(leds_out),
+        
+        .address_in(address_in),
+        .byte_in(byte_in),
+        .write_enable_in(write_enable_in)
     );
     
     // Handle video timing generation
@@ -128,4 +145,7 @@ module VideoGenerator(
     always @(posedge(pixel_clk)) begin
         video_pixel_color <= (horizontal_counter < HORIZONTAL_VIDEO_END && vertical_counter < VERTICAL_VIDEO_END) ? pixel_color : {24{1'b0}};
     end
+    
+    // Constantly drive the interrupt output in
+    assign v_sync_interrupt_out = v_sync;
 endmodule

@@ -16,12 +16,20 @@ module PixelProcessor #(
     parameter HORIZONTAL_REGISTER_SIZE = 0,
     parameter VERTICAL_REGISTER_SIZE = 0
 ) (
+    input sys_clk_in,
     input pixel_clk_in,
+    input axi_clk_in,
     
     input[HORIZONTAL_REGISTER_SIZE:0] pixel_x_in,
     input[VERTICAL_REGISTER_SIZE:0]   pixel_y_in,
     
-    output[23:0] pixel_color_out
+    output[23:0] pixel_color_out,
+    output[3:0]  leds_out,
+    
+    // AXI address bus pins
+    input[7:0] address_in,
+    input[7:0] byte_in,
+    input      write_enable_in
 );
     localparam BACKGROUND_PIXEL_COLOR = {24{1'b0}};
     localparam GAME_ELEMENTS          = 3;
@@ -37,12 +45,16 @@ module PixelProcessor #(
     
     // TODO: 7-Segment Score Displays
     
-    // TODO: paddle position registers
-    // TODO: ball position registers
-    // TODO: score segment registers
+    reg[11:0] red_paddle_position_y  = 0;
+    reg[11:0] blue_paddle_position_y = 0;
+
+    reg[11:0] ball_position_x = (1280 / 2) - (20 / 2);
+    reg[11:0] ball_position_y = (720 / 2) - (20 / 2);
     
-    // TODO: Figure out the size of the ball (around half of what it is now)
-    // TODO: Figure out the size of the paddles (halve the width, maybe take 50 pixels from the height?)
+    reg[3:0] leds_out_state = 0;
+    
+    assign leds_out = leds_out_state;
+
     // TODO: Position the paddles at the correct screen positions
     
     // Instantiate RenderBoxes for all of the game elements
@@ -55,11 +67,11 @@ module PixelProcessor #(
         .pixel_x_in(pixel_x_in),
         .pixel_y_in(pixel_y_in),
         
-        .position_x_in(0),
-        .position_y_in(0),
+        .position_x_in(ball_position_x),
+        .position_y_in(ball_position_y),
         
-        .size_x_in(35),
-        .size_y_in(35),
+        .size_x_in(20),
+        .size_y_in(20),
         
         .pixel_active_out(pixel_active_signals[0])
     );
@@ -73,10 +85,10 @@ module PixelProcessor #(
         .pixel_x_in(pixel_x_in),
         .pixel_y_in(pixel_y_in),
         
-        .position_x_in(400),
-        .position_y_in(400),
+        .position_x_in(200),
+        .position_y_in(red_paddle_position_y),
         
-        .size_x_in(50),
+        .size_x_in(25),
         .size_y_in(250),
         
         .pixel_active_out(pixel_active_signals[1])
@@ -91,14 +103,42 @@ module PixelProcessor #(
         .pixel_x_in(pixel_x_in),
         .pixel_y_in(pixel_y_in),
         
-        .position_x_in(200),
-        .position_y_in(200),
+        .position_x_in(1280 - 200 - 25),
+        .position_y_in(blue_paddle_position_y),
         
-        .size_x_in(50),
+        .size_x_in(25),
         .size_y_in(250),
         
         .pixel_active_out(pixel_active_signals[2])
     );
+    
+    // Attempt to update the position of game elements
+    always @(negedge(axi_clk_in)) begin
+        // Update the X position of the ball
+        ball_position_x <= (write_enable_in) ? {
+            (address_in == 8'h01) ? byte_in[3:0] : ball_position_x[11:8],
+            (address_in == 8'h00) ? byte_in[7:0] : ball_position_x[7:0]
+        } : ball_position_x;
+        leds_out_state <= (write_enable_in && (address_in == 8'h00)) ? byte_in[3:0] : leds_out_state;
+        
+        // Update the Y position of the ball
+        ball_position_y <= (write_enable_in) ? {
+            (address_in == 8'h03) ? byte_in[3:0] : ball_position_y[11:8],
+            (address_in == 8'h02) ? byte_in[7:0] : ball_position_y[7:0]
+        } : ball_position_y;
+            
+        // Update the Y position of the red paddle
+        red_paddle_position_y <= (write_enable_in) ? {
+            (address_in == 8'h05) ? byte_in[3:0] : red_paddle_position_y[11:8],
+            (address_in == 8'h04) ? byte_in[7:0] : red_paddle_position_y[7:0]
+        } : red_paddle_position_y;
+        
+        // Update the Y position of the red paddle
+        blue_paddle_position_y <= (write_enable_in) ? {
+            (address_in == 8'h07) ? byte_in[3:0] : blue_paddle_position_y[11:8],
+            (address_in == 8'h06) ? byte_in[7:0] : blue_paddle_position_y[7:0]
+        } : blue_paddle_position_y;
+    end
     
     // Select which pixel should be rendered to the screen
     always @(posedge(pixel_clk_in)) begin : pixel_processor
