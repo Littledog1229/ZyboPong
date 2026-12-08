@@ -32,13 +32,13 @@ module PixelProcessor #(
     input      write_enable_in
 );
     localparam BACKGROUND_PIXEL_COLOR = {24{1'b0}};
-    localparam GAME_ELEMENTS          = 3;
+    localparam GAME_ELEMENTS          = 10;
     
     reg[23:0] output_pixel_color = BACKGROUND_PIXEL_COLOR;
     
     // the '{} syntax from SystemVerilog is looking real good right now...
-    wire[2:0] pixel_active_signals;
-    reg[23:0] pixel_colors[0:2];
+    wire[9:0] pixel_active_signals;
+    reg[23:0] pixel_colors[0:9];
     
     // Loop counter variable (cant be declared as a local for some reason)
     integer i;
@@ -50,6 +50,14 @@ module PixelProcessor #(
 
     reg[11:0] ball_position_x = (1280 / 2) - (20 / 2);
     reg[11:0] ball_position_y = (720 / 2) - (20 / 2);
+    
+    reg[6:0] red_score_lsd = 7'b0111111;
+    reg[6:0] red_score_msd = 7'b0111111;
+    reg[6:0] red_score_gsd = 7'b0111111;
+    
+    reg[6:0] blue_score_lsd = 7'b0111111;
+    reg[6:0] blue_score_msd = 7'b0111111;
+    reg[6:0] blue_score_gsd = 7'b0111111;
     
     reg[3:0] leds_out_state = 0;
     
@@ -112,6 +120,118 @@ module PixelProcessor #(
         .pixel_active_out(pixel_active_signals[2])
     );
     
+    NumberSegment #(
+        .HORIZONTAL_REGISTER_SIZE(HORIZONTAL_REGISTER_SIZE),
+        .VERTICAL_REGISTER_SIZE(VERTICAL_REGISTER_SIZE)
+    ) red_score_segment_lsd (
+        .pixel_clk_in(pixel_clk_in),
+        
+        .pixel_x_in(pixel_x_in),
+        .pixel_y_in(pixel_y_in),
+        
+        .position_x_in(460),
+        .position_y_in(10),
+        
+        .segments_state_in(red_score_lsd),
+        
+        .pixel_active_out(pixel_active_signals[3])
+    );
+    
+    NumberSegment #(
+        .HORIZONTAL_REGISTER_SIZE(HORIZONTAL_REGISTER_SIZE),
+        .VERTICAL_REGISTER_SIZE(VERTICAL_REGISTER_SIZE)
+    ) red_score_segment_msd (
+        .pixel_clk_in(pixel_clk_in),
+        
+        .pixel_x_in(pixel_x_in),
+        .pixel_y_in(pixel_y_in),
+        
+        .position_x_in(520),
+        .position_y_in(10),
+        
+        .segments_state_in(red_score_msd),
+        
+        .pixel_active_out(pixel_active_signals[4])
+    );
+    
+    NumberSegment #(
+        .HORIZONTAL_REGISTER_SIZE(HORIZONTAL_REGISTER_SIZE),
+        .VERTICAL_REGISTER_SIZE(VERTICAL_REGISTER_SIZE)
+    ) red_score_segment_gsd (
+        .pixel_clk_in(pixel_clk_in),
+        
+        .pixel_x_in(pixel_x_in),
+        .pixel_y_in(pixel_y_in),
+        
+        .position_x_in(580),
+        .position_y_in(10),
+        
+        .segments_state_in(red_score_gsd),
+        
+        .pixel_active_out(pixel_active_signals[5])
+    );
+    
+    NumberSegment #(
+        .HORIZONTAL_REGISTER_SIZE(HORIZONTAL_REGISTER_SIZE),
+        .VERTICAL_REGISTER_SIZE(VERTICAL_REGISTER_SIZE)
+    ) blue_score_segment_lsd (
+        .pixel_clk_in(pixel_clk_in),
+        
+        .pixel_x_in(pixel_x_in),
+        .pixel_y_in(pixel_y_in),
+        
+        .position_x_in(650),
+        .position_y_in(10),
+        
+        .segments_state_in(blue_score_lsd),
+        
+        .pixel_active_out(pixel_active_signals[6])
+    );
+    
+    NumberSegment #(
+        .HORIZONTAL_REGISTER_SIZE(HORIZONTAL_REGISTER_SIZE),
+        .VERTICAL_REGISTER_SIZE(VERTICAL_REGISTER_SIZE)
+    ) blue_score_segment_msd (
+        .pixel_clk_in(pixel_clk_in),
+        
+        .pixel_x_in(pixel_x_in),
+        .pixel_y_in(pixel_y_in),
+        
+        .position_x_in(770),
+        .position_y_in(10),
+        
+        .segments_state_in(blue_score_msd),
+        
+        .pixel_active_out(pixel_active_signals[7])
+    );
+    
+    NumberSegment #(
+        .HORIZONTAL_REGISTER_SIZE(HORIZONTAL_REGISTER_SIZE),
+        .VERTICAL_REGISTER_SIZE(VERTICAL_REGISTER_SIZE)
+    ) blue_score_segment_gsd (
+        .pixel_clk_in(pixel_clk_in),
+        
+        .pixel_x_in(pixel_x_in),
+        .pixel_y_in(pixel_y_in),
+        
+        .position_x_in(710),
+        .position_y_in(10),
+        
+        .segments_state_in(blue_score_gsd),
+        
+        .pixel_active_out(pixel_active_signals[8])
+    );
+    
+    FieldBackground #(
+        .HORIZONTAL_REGISTER_SIZE(HORIZONTAL_REGISTER_SIZE),
+        .VERTICAL_REGISTER_SIZE(VERTICAL_REGISTER_SIZE)
+    ) field_background (
+        .pixel_x_in(pixel_x_in),
+        .pixel_y_in(pixel_y_in),
+        
+        .pixel_active_out(pixel_active_signals[9])
+    );
+    
     // Attempt to update the position of game elements
     always @(negedge(axi_clk_in)) begin
         // Update the X position of the ball
@@ -138,6 +258,38 @@ module PixelProcessor #(
             (address_in == 8'h07) ? byte_in[3:0] : blue_paddle_position_y[11:8],
             (address_in == 8'h06) ? byte_in[7:0] : blue_paddle_position_y[7:0]
         } : blue_paddle_position_y;
+        
+        // Update the color of the ball
+        pixel_colors[0] <= (write_enable_in) ? {
+            (address_in == 8'h08) ? byte_in[7:0] : pixel_colors[0][23:16],
+            (address_in == 8'h09) ? byte_in[7:0] : pixel_colors[0][15:8],
+            (address_in == 8'h0A) ? byte_in[7:0] : pixel_colors[0][7:0]
+        } : pixel_colors[0];
+        
+        // Update the segment display values
+        red_score_lsd <= (write_enable_in) ? {
+            (address_in == 8'h0B) ? byte_in[6:0] : red_score_lsd
+        } : red_score_lsd;
+        
+        red_score_msd <= (write_enable_in) ? {
+            (address_in == 8'h0C) ? byte_in[6:0] : red_score_msd
+        } : red_score_msd;
+        
+        red_score_gsd <= (write_enable_in) ? {
+            (address_in == 8'h0D) ? byte_in[6:0] : red_score_gsd
+        } : red_score_gsd;
+        
+        blue_score_lsd <= (write_enable_in) ? {
+            (address_in == 8'h0E) ? byte_in[6:0] : blue_score_lsd
+        } : blue_score_lsd;
+        
+        blue_score_msd <= (write_enable_in) ? {
+            (address_in == 8'h0F) ? byte_in[6:0] : blue_score_msd
+        } : blue_score_msd;
+        
+        blue_score_gsd <= (write_enable_in) ? {
+            (address_in == 8'h10) ? byte_in[6:0] : blue_score_gsd
+        } : blue_score_gsd;
     end
     
     // Select which pixel should be rendered to the screen
@@ -163,8 +315,15 @@ module PixelProcessor #(
     
     // Assign the initial pixel colors for the game elements
     initial begin
-        pixel_colors[0] = 24'hFFFFFF; // Ball color
+        pixel_colors[0] = 24'h888888; // Ball color
         pixel_colors[1] = 24'hFF0000; // Red paddle color
         pixel_colors[2] = 24'h0000FF; // Blue paddle color
+        pixel_colors[3] = 24'hFF0000; // Red Segment Least Significant Digit (LSD)
+        pixel_colors[4] = 24'hFF0000; // Red Segment Middle Significant Digit (LSD)
+        pixel_colors[5] = 24'hFF0000; // Red Segment Most Significant Digit (LSD)
+        pixel_colors[6] = 24'h0000FF; // Blue Segment Least Significant Digit (LSD)
+        pixel_colors[7] = 24'h0000FF; // Blue Segment Middle Significant Digit (LSD)
+        pixel_colors[8] = 24'h0000FF; // Blue Segment Most Significant Digit (LSD)
+        pixel_colors[9] = 24'h444444; // Background Field color
     end
 endmodule

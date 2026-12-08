@@ -1,4 +1,4 @@
-domain_path: /home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp
+domain_path: C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp
 app_src_dir: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_apps\zynq_fsbl
 template: zynq_fsbl
 lang: c

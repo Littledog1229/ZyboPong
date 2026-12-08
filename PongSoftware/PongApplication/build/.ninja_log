@@ -1,0 +1,12 @@
+# ninja log v5
+14	241	8183347084633872	build.ninja	ca0fca31d6cd50e9
+13	22	0	clean	88aaff1dc4b5b236
+14	241	8183347084573711	C:/VivadoProjects/ZyboPong/PongSoftware/PongApplication/build/cmake_install.cmake	ca0fca31d6cd50e9
+12	174	0	CMakeFiles/print_build_info	da7a2b2ca87ba21f
+348	529	8183343208839086	PongApplication.elf	16c8c92d4ba81469
+12	174	0	C:/VivadoProjects/ZyboPong/PongSoftware/PongApplication/build/CMakeFiles/print_build_info	da7a2b2ca87ba21f
+175	348	8183343207535709	CMakeFiles/PongApplication.elf.dir/main.c.obj	b9c6e302bbdc7ca0
+16	182	0	CMakeFiles/print_build_info	da7a2b2ca87ba21f
+16	182	0	C:/VivadoProjects/ZyboPong/PongSoftware/PongApplication/build/CMakeFiles/print_build_info	da7a2b2ca87ba21f
+184	369	8183347089449527	CMakeFiles/PongApplication.elf.dir/main.c.obj	b9c6e302bbdc7ca0
+369	556	8183347090826015	PongApplication.elf	16c8c92d4ba81469

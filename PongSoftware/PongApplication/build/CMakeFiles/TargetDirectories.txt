@@ -1,0 +1,4 @@
+C:/VivadoProjects/ZyboPong/PongSoftware/PongApplication/build/CMakeFiles/PongApplication.elf.dir
+C:/VivadoProjects/ZyboPong/PongSoftware/PongApplication/build/CMakeFiles/print_build_info.dir
+C:/VivadoProjects/ZyboPong/PongSoftware/PongApplication/build/CMakeFiles/edit_cache.dir
+C:/VivadoProjects/ZyboPong/PongSoftware/PongApplication/build/CMakeFiles/rebuild_cache.dir

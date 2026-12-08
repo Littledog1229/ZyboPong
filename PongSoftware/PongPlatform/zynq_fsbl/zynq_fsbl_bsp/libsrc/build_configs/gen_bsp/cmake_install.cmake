@@ -1,8 +1,8 @@
-# Install script for directory: /home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp
+# Install script for directory: C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/usr/local")
+  set(CMAKE_INSTALL_PREFIX "C:/Program Files (x86)/bsp")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -34,38 +34,38 @@ endif()
 
 # Set path to fallback-tool for dependency-resolution.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "/home/littledog1229/VivadoInstall/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-objdump")
+  set(CMAKE_OBJDUMP "C:/AMDDesignTools/2026.1/Vitis/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-objdump.exe")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/cmake_install.cmake")
+  include("C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/cmake_install.cmake")
+  include("C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/cmake_install.cmake")
+  include("C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xilffs/src/cmake_install.cmake")
+  include("C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xilffs/src/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xilrsa/src/cmake_install.cmake")
+  include("C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/xilrsa/src/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/install_local_manifest.txt"
+  file(WRITE "C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -81,6 +81,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/littledog1229/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "C:/VivadoProjects/ZyboPong/PongSoftware/PongPlatform/zynq_fsbl/zynq_fsbl_bsp/libsrc/build_configs/gen_bsp/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
