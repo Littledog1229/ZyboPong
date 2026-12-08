@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include <stdlib.h>
+#include <time.h>
 #include <xgpio_l.h>
 #include <xil_exception.h>
 #include <xpseudo_asm_gcc.h>
@@ -27,11 +28,17 @@
 #define BALL_INITIAL_POSITION_Y ((((float) SCREEN_SIZE_Y) / 2.0f) - (BALL_SIZE_Y / 2.0f))
 #define BALL_INITIAL_VELOCITY_X (5.0f)
 #define BALL_INITIAL_VELOCITY_Y (5.0f)
+#define BALL_RANDOM_VELOCITY_RANGE (5.0)
 
 #define PHYSICS_BALL_SUBSTEPS (1)
 
 #define FLASHING_TIME (180)
 #define IN_GOAL_TIME (180)
+
+#define BALL_FLASHING_TIME (FLASHING_TIME / 6)
+
+#define BALL_LIGHT_COLOR (0xFFFFFF)
+#define BALL_DARK_COLOR (0x222222)
 
 // Game enums
 enum BallState : uint8_t {
@@ -53,6 +60,19 @@ XScuGic g_GlobalInterruptController;
 XGpio g_InputGPIO;
 
 // Global variables
+uint8_t SEGMENT_TABLE[10] = {
+    0b0111111, // 0
+    0b0000110, // 1
+    0b1011011, // 2
+    0b1001111, // 3
+    0b1100110, // 4
+    0b1101101, // 5
+    0b1111101, // 6
+    0b0000111, // 7
+    0b1111111, // 8
+    0b1101111  // 9
+};
+
 uint8_t g_VSyncTriggered = 0;
 uint8_t g_InputState = 0;
 
@@ -71,9 +91,15 @@ float g_BallYVelocity = BALL_INITIAL_VELOCITY_Y;
 float g_RedPaddleYPosition = 0.0f;
 float g_BluePaddleYPosition = 0.0f;
 
+uint8_t g_RedScoreSegments[3] =  { (uint8_t) 0b0111111, (uint8_t) 0b0111111, (uint8_t) 0b0111111 };
+uint8_t g_BlueScoreSegments[3] =  { (uint8_t) 0b0111111, (uint8_t) 0b0111111, (uint8_t) 0b0111111 };
+
+uint32_t g_BallColor = 0xFFFFFF;
+
 // State variables
 uint16_t g_RemainingFlashFrameTime = FLASHING_TIME;
 uint16_t g_RemainingTimeInGoal = IN_GOAL_TIME;
+uint16_t g_BallFlashTime = BALL_FLASHING_TIME;
 
 // Gameplay functions
 void resetGame();
@@ -86,6 +112,8 @@ void updateRenderState();
 void updateBallInFlashingState();
 void updateBallInPlayState();
 void updateBallInGoalState();
+
+void updatePlayerScoreSegments();
 
 uint8_t areRectanglesOverlapping(
     float rectangleAMinX, 
@@ -103,6 +131,7 @@ uint8_t areRectanglesOverlapping(
 void setBallRenderPosition(uint16_t xPosition, uint16_t yPosition);
 void setRedPaddleRenderPosition(uint16_t yPosition);
 void setBluePaddleRenderPosition(uint16_t yPosition);
+void setBallRenderColor(uint32_t color);
 
 // System initialization functions
 int setupInputGPIO();
@@ -171,6 +200,9 @@ int main() {
 }
 
 void resetGame() {
+    // Randomly seed the random numbers
+    srand(time(NULL));
+
     // Set the position of the game elements to their initial positions
     g_BallXPosition = BALL_INITIAL_POSITION_X;
     g_BallYPosition = BALL_INITIAL_POSITION_Y;
@@ -179,6 +211,8 @@ void resetGame() {
     g_BluePaddleYPosition = PADDLE_INITIAL_POSITION_Y;
 
     // TODO: Other state stuff
+
+    updatePlayerScoreSegments();
 }
 
 void updateInputState() {
@@ -229,12 +263,33 @@ void updateRenderState() {
     setBallRenderPosition((uint16_t) g_BallXPosition, (uint16_t) g_BallYPosition);
     setRedPaddleRenderPosition((uint16_t) (g_RedPaddleYPosition));
     setBluePaddleRenderPosition((uint16_t) (g_BluePaddleYPosition));
+
+    // Update the color of the ball
+    setBallRenderColor(g_BallColor);
+
+    // Update the score segments
+    //  . NOTE: Hardware problem with blue score, least and middle significant digit are swapped (whoops)
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x0B, g_RedScoreSegments[2]); // g_RedScoreSegments
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x0C, g_RedScoreSegments[1]); // g_RedScoreSegments
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x0D, g_RedScoreSegments[0]); // g_RedScoreSegments
+
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x0E, g_BlueScoreSegments[2]); // g_BlueScoreSegments
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x0F, g_BlueScoreSegments[0]); // g_BlueScoreSegments
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x10, g_BlueScoreSegments[1]); // g_BlueScoreSegments
 }
 
 void updateBallInFlashingState() {
     if (g_RemainingFlashFrameTime > 0) {
+        if (g_BallFlashTime > 0) {
+            g_BallFlashTime--;
+        } else {
+            g_BallFlashTime = BALL_FLASHING_TIME;
+            g_BallColor = (g_BallColor == BALL_LIGHT_COLOR) ? BALL_DARK_COLOR : BALL_LIGHT_COLOR;
+        }
+        
         g_RemainingFlashFrameTime--;
     } else {
+        g_BallColor = BALL_LIGHT_COLOR;
         g_NextBallState = ENUM_BALL_STATE_IN_PLAY;
     }
 }
@@ -293,8 +348,8 @@ void updateBallInPlayState() {
             );
 
             if (isBallOverlappingBluePaddle) {
-                // TODO: Update the Y velocity to be a little random
                 // TODO: Bounce better
+                g_BallYVelocity = ((((float) (rand() % 65536) / 65535.0f) * 2.0f) - 1.0f) * BALL_RANDOM_VELOCITY_RANGE;
                 g_BallXVelocity = -BALL_INITIAL_VELOCITY_X;
             }
         } else {
@@ -317,8 +372,8 @@ void updateBallInPlayState() {
             );
 
             if (isBallOverlappingRedPaddle) {
-                // TODO: Update the Y velocity to be a little random
                 // TODO: Bounce better
+                g_BallYVelocity = ((((float) (rand() % 65536) / 65535.0f) * 2.0f) - 1.0f) * BALL_RANDOM_VELOCITY_RANGE;
                 g_BallXVelocity = BALL_INITIAL_VELOCITY_X;
             }
         }
@@ -336,6 +391,10 @@ void updateBallInPlayState() {
 
     g_NextBallState = ENUM_BALL_STATE_WAITING_IN_GOAL;
     g_RemainingTimeInGoal = IN_GOAL_TIME;
+    g_BallFlashTime = BALL_FLASHING_TIME;
+
+    // Update the scoring segments
+    updatePlayerScoreSegments();
 }
 
 void updateBallInGoalState() {
@@ -349,6 +408,34 @@ void updateBallInGoalState() {
         g_BallXPosition = BALL_INITIAL_POSITION_X;
         g_BallYPosition = BALL_INITIAL_POSITION_Y;
     }
+}
+
+void updatePlayerScoreSegments() {
+    // Calculate the 7-segment states for the red player
+    const size_t red_least_significant_digit = g_RedScore % 10;
+    const size_t red_middle_significant_digit = (g_RedScore / 10) % 10;
+    const size_t red_most_significant_digit = (g_RedScore / 100) % 10;
+
+    const uint8_t red_least_significant_segment = SEGMENT_TABLE[red_least_significant_digit];
+    const uint8_t red_middle_significant_segment = SEGMENT_TABLE[red_middle_significant_digit];
+    const uint8_t red_most_significant_segment = SEGMENT_TABLE[red_most_significant_digit];
+
+    g_RedScoreSegments[0] = red_least_significant_segment;
+    g_RedScoreSegments[1] = red_middle_significant_segment;
+    g_RedScoreSegments[2] = red_most_significant_segment;
+
+    // Calculate the 7-segment states for the blue player
+    const size_t blue_least_significant_digit = g_BlueScore % 10;
+    const size_t blue_middle_significant_digit = (g_BlueScore / 10) % 10;
+    const size_t blue_most_significant_digit = (g_BlueScore / 100) % 10;
+
+    const uint8_t blue_least_significant_segment = SEGMENT_TABLE[blue_least_significant_digit];
+    const uint8_t blue_middle_significant_segment = SEGMENT_TABLE[blue_middle_significant_digit];
+    const uint8_t blue_most_significant_segment = SEGMENT_TABLE[blue_most_significant_digit];
+
+    g_BlueScoreSegments[0] = blue_least_significant_segment;
+    g_BlueScoreSegments[1] = blue_middle_significant_segment;
+    g_BlueScoreSegments[2] = blue_most_significant_segment;
 }
 
 uint8_t areRectanglesOverlapping(
@@ -377,11 +464,11 @@ void setBallRenderPosition(const uint16_t xPosition, const uint16_t yPosition) {
     const uint8_t upperYByte = (yPosition & 0xFF00) >> 8;
 
     // Write the X and Y position bytes to the ball position register in PL land
-    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0, lowerXByte);
-    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 1, upperXByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x00, lowerXByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x01, upperXByte);
     
-    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 2, lowerYByte);
-    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 3, upperYByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x02, lowerYByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x03, upperYByte);
 }
 
 void setRedPaddleRenderPosition(const uint16_t yPosition) {
@@ -390,8 +477,8 @@ void setRedPaddleRenderPosition(const uint16_t yPosition) {
     const uint8_t upperYByte = (yPosition & 0xFF00) >> 8;
 
     // Write the Y position bytes to the red paddle position register in PL land
-    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 4, lowerYByte);
-    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 5, upperYByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x04, lowerYByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x05, upperYByte);
 }
 
 void setBluePaddleRenderPosition(const uint16_t yPosition) {
@@ -400,8 +487,20 @@ void setBluePaddleRenderPosition(const uint16_t yPosition) {
     const uint8_t upperYByte = (yPosition & 0xFF00) >> 8;
 
     // Write the Y position bytes to the blue paddle position register in PL land
-    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 6, lowerYByte);
-    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 7, upperYByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x06, lowerYByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x07, upperYByte);
+}
+
+void setBallRenderColor(const uint32_t color) {
+    // Extract the bytes from the color
+    const uint8_t redByte = (color & 0xFF0000) >> 16;
+    const uint8_t greenByte = (color & 0x00FF00) >> 8;
+    const uint8_t blueByte = (color & 0x0000FF0) >> 0;
+
+    // Write the color bytes to the ball color register in PL land
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x08, redByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x09, greenByte);
+    Xil_Out8(XPAR_AXI_WRITEONLY_PERIPHERALS_BASEADDR + 0x0A, blueByte);
 }
 
 int setupInterruptController() {

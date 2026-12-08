@@ -28,18 +28,18 @@
           "psDevice": "Auto Detect"
         },
         "resetAPU": false,
-        "bitstreamFile": "${workspaceFolder}\\PongApplicationWorking\\_ide\\bitstream\\ProcessorWrapper_wrapper.bit",
+        "bitstreamFile": "${workspaceFolder}/PongApplicationWorking/_ide/bitstream/ProcessorWrapper_wrapper.bit",
         "zynqInitialization": {
           "isFsbl": false,
           "usingFSBL": {
             "initWithFSBL": true,
-            "fsblFile": "${workspaceFolder}\\PongPlatform\\export\\PongPlatform\\sw\\boot\\fsbl.elf",
+            "fsblFile": "${workspaceFolder}/PongPlatform/export/PongPlatform/sw/boot/fsbl.elf",
             "fsblExitSymbol": "FsblHandoffJtagExit"
           },
           "usingPs7Init": {
             "runPs7Init": true,
             "runPs7PostInit": true,
-            "ps7InitTclFile": "${workspaceFolder}\\PongApplicationWorking\\_ide\\psinit\\ps7_init.tcl"
+            "ps7InitTclFile": "${workspaceFolder}/PongApplicationWorking/_ide/psinit/ps7_init.tcl"
           }
         },
         "downloadElf": [
